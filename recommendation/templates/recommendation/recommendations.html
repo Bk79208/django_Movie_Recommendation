@@ -1,0 +1,58 @@
+{% extends 'recommendation/base.html' %}
+{% block content %}
+
+
+
+<hr>
+{% if recommendations_movie %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Recommended Movies</h1>
+
+    <div class="row justify-content-center">
+        {% for recommendation in recommendations_movie %}
+        <div class="col-md-2 col-sm-6 mb-4 d-flex">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ recommendation.poster }}" class="card-img-top" alt="{{ recommendation.name }}"
+                    style="height: 200px; object-fit: cover; width: 195px;">
+                <div class="card-body p-2">
+                    <h6 class="card-title text-center text-truncate" title="{{ recommendation.name }}">
+                        {{recommendation.name }}
+                    </h6>
+                    <p class="card-text text-muted text-center small">
+                        {{ recommendation.genre }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% elif recommendations_genre %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Recommended By Genere</h1>
+
+    <div class="row justify-content-center">
+        {% for recommendation in recommendations_genre %}
+        <div class="col-md-2 col-sm-6 mb-4 d-flex">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ recommendation.poster }}" class="card-img-top" alt="{{ recommendation.name }}"
+                    style="height: 200px; object-fit: cover; width: 195px;">
+                <div class="card-body p-2">
+                    <h6 class="card-title text-center text-truncate" title="{{ recommendation.name }}">
+                        {{recommendation.name }}
+                    </h6>
+                    <p class="card-text text-muted text-center small">
+
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% else %}
+<h1>NO recommendations movie</h1>
+{% endif %}
+<a href="{% url 'home' %}" class="btn btn-primary">Back to Home Page</a>
+
+{% endblock %}

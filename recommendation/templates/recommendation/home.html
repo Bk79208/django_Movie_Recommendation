@@ -1,0 +1,47 @@
+{% extends 'recommendation/base.html' %}
+{% block content %}
+
+<header class="text-center mb-5">
+    <h1>Movie Recommendation System</h1>
+</header>
+
+<div class="container">
+    <!-- Search by Movie Title Form -->
+    <!-- <form action="{% url 'recommendations' %}" method="get" class="mb-4">
+        <div class="form-group">
+            <label for="movie" class="form-label">Search by Movie:</label>
+            <input type="text" id="movie" name="movie" placeholder="Enter a movie title" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary">Get Recommendations</button>
+    </form> -->
+
+    <!-- Select Movie Form -->
+    <form action="{% url 'recommendations' %}" method="get" class="mb-4">
+        <div class="form-group">
+            <label for="movie" class="form-label">Select a Movie:</label>
+            <select id="movie" name="movie" class="form-control">
+                {% for movie in movie_list %}
+                    <option value="{{ movie }}">{{ movie }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Get Recommendations</button>
+    </form>
+
+    <hr class="my-5">
+
+    <!-- Search by Genre Form -->
+    <form action="{% url 'recommendations' %}" method="get" class="mb-4">
+        <div class="form-group">
+            <label for="genre" class="form-label">Recommendation by Genre:</label>
+            <select id="genre" name="genre" class="form-control">
+                {% for genre in genres_list %}
+                    <option value="{{ genre }}" name="movie_genres">{{ genre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Get Recommendations</button>
+    </form>
+</div>
+
+{% endblock %}
